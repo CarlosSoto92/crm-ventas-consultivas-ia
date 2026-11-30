@@ -132,7 +132,7 @@ function renderStage(record) {
 }
 
 function renderNext(record) {
-  if (!record.task) return '<p>' + esc(record.result || 'Sin tarea abierta.') + '</p>';
+  if (!record.task) return '<p><strong>Sin seguimiento pendiente.</strong>' + (record.result ? ' Motivo: ' + esc(record.result) + '.' : '') + '</p>';
   return '<div class="next-layout"><div><p>' + esc(record.task.label) + '</p><p class="meta">Responsable: ' +
     esc(record.task.owner) + '</p></div><p class="due">' + time(record.task.due, longDate) + '</p></div>';
 }
@@ -141,21 +141,24 @@ function renderAdvice(scenario, record) {
   if (scenario.id !== 'rafa') return '';
   const canSchedule = ['contacted', 'diagnosed'].includes(record.stage) && !record.verificationPlanned;
   const scheduled = record.verificationPlanned && ['contacted', 'diagnosed', 'proposal'].includes(record.stage);
-  const verification = record.noContact ? 'Lucía pidió detener el contacto. Cancelé el seguimiento pendiente.' :
-    'La ficha confirma una sesión inicial. Consultaré si incluye visitas a domicilio y retomaré la conversación con Lucía.';
+  const contact = record.noContact ? 'Nadie. Lucía pidió detener el contacto y cancelé el seguimiento pendiente.' :
+    'Yo, por WhatsApp a Lucía, cuando termine la verificación. La IA solo ordena notas y prepara un borrador interno.';
+  const fact = (term, text, tone = '') => '<div' + (tone ? ' class="' + tone + '"' : '') + '><dt>' + term + '</dt><dd>' + text + '</dd></div>';
   return '<section class="advice" aria-labelledby="advice-title">' +
     '<h3 class="section-title" id="advice-title">La consulta de Lucía</h3>' +
-    '<blockquote>¿La membresía incluye visitas a domicilio para Rafael?</blockquote>' +
+    '<blockquote>“¿La membresía incluye visitas a domicilio para Rafael?”</blockquote>' +
     '<dl class="advice-facts">' +
-    '<div><dt>Lo que escuché</dt><dd>Rafael busca orientación inicial y tomará la decisión. Lucía investiga por él y autorizó que la contactara por WhatsApp.</dd></div>' +
-    '<div><dt>' + (record.noContact ? 'Decisión de contacto' : 'Lo que voy a verificar') + '</dt><dd>' + verification + '</dd></div>' +
+    fact('Quién decide', 'Rafael. Lucía investiga por él y autorizó que la contactara por WhatsApp.') +
+    fact('Confirmado en la ficha', 'Una sesión inicial de orientación.', 'confirmed') +
+    fact('Falta verificar', 'Si incluye visitas a domicilio. No lo ofrezco hasta confirmarlo por escrito.', 'pending') +
+    fact('Quién contacta', contact) +
     '</dl>' +
     (record.stage === 'new' ? '<div class="controls">' +
       button('Registrar la conversación', 'contact', { emphasis: 'primary' }) +
       button('Detener contacto', 'stop', { emphasis: 'danger' }) + '</div>' : '') +
-    (canSchedule ? '<div class="controls">' + button('Agendar verificación y seguimiento', 'planVerification', { emphasis: 'primary' }) + '</div>' : '') +
-    (scheduled ? '<p class="meta">Verificación agendada. Consulta el responsable y la fecha en Próxima tarea.</p>' : '') +
-    '<p class="meta">La IA organiza las notas y prepara un borrador interno. El asesor verifica la información, decide el próximo paso y realiza el contacto.</p></section>';
+    (canSchedule ? '<div class="controls">' + button('Agendar verificación y seguimiento', 'planVerification', { emphasis: 'primary' }) +
+      (record.stage === 'contacted' ? button('Detener contacto', 'stop', { emphasis: 'danger' }) : '') + '</div>' : '') +
+    (scheduled ? '<p class="meta">Verificación agendada. El responsable y la fecha están en Próxima tarea.</p>' : '') + '</section>';
 }
 
 function renderOperation(scenario, record) {
@@ -198,7 +201,8 @@ function renderOperation(scenario, record) {
     case 'active': {
       const gap = ageSince(store.date, record.task.due);
       return '<p>Periodo ' + record.term + ' · Vence el ' + time(record.termEnd, longDate) + '.</p><div class="controls">' +
-        button('Ir a la revisión de renovación', 'clock', { value: gap, emphasis: 'primary' }) + '</div>';
+        button('Ir a la revisión de renovación', 'clock', { value: gap, emphasis: 'primary' }) + '</div>' +
+        '<p class="meta">Adelanta el reloj de toda la cartera. Los otros casos pueden quedar con tareas vencidas.</p>';
     }
     case 'renewal':
       return '<form class="operate" data-form="renewal"><label for="renewal-reason">Motivo del resultado</label>' +
@@ -219,7 +223,7 @@ function renderCorrection(record) {
     state === 'proposed' ? button('Aprobar corrección', 'approveCorrection', { emphasis: 'primary' }) :
     state === 'revoked' ? '' : button('Proponer corrección', 'suggestCorrection');
   const name = { approved: 'Aprobada', proposed: 'Propuesta', revoked: 'Retirada' }[state] || 'Sin revisar';
-  return '<div class="box stack"><div class="controls"><h3>Corrección de una promesa</h3>' +
+  return '<div class="box stack" id="correction-box"><div class="controls"><h3 id="correction-title" tabindex="-1">Corrección de una promesa</h3>' +
     pill(name, isCorrectionActive(record)) + '</div><p>Ejemplo de error: afirmar que la visita a domicilio está incluida.</p>' +
     '<p><strong>Regla propuesta.</strong> ' + correction + '</p>' +
     (action ? '<div class="controls">' + action + '</div>' : '') +
@@ -260,7 +264,7 @@ function renderAgent(scenario, record) {
         (record.reviewedDraft ? pill('Guardada en este navegador', true) : '') + '</div></form>';
     }
   }
-  return '<details id="agent-details"' + (aiOpen ? ' open' : '') + '><summary>Ver notas y borrador interno</summary>' +
+  return '<details id="agent-details"' + (aiOpen ? ' open' : '') + '><summary>Ver cómo ayuda la IA: notas y borrador interno</summary>' +
     '<div class="stack"><div class="box">' + notes + '</div>' + output + renderCorrection(record) + '</div></details>';
 }
 
@@ -288,19 +292,22 @@ function render() {
   const dashboard = metrics(store);
   const age = ageSince(record.since, store.date);
   const notice = feedback ? '<p class="feedback' + (feedback.isError ? ' error' : '') + '">' + esc(feedback.message) + '</p>' : '';
-  app.innerHTML = '<section class="metrics" aria-label="Indicadores de la cartera">' +
-    metric('Oportunidades abiertas', dashboard.open) + metric('Tareas vencidas', dashboard.late) +
-    metricRate('Conversión a contrato', dashboard.conversion) + metricRate('Traspasos aceptados', dashboard.handoffs) +
-    metricRate('Activaciones', dashboard.activation) + metricRate('Renovaciones', dashboard.renewals) + '</section>' +
-    '<div class="workspace">' + renderSide() + '<article class="panel case-panel" aria-labelledby="case-title"><header class="detail-head"><div>' +
+  const hideOperation = scenario.id === 'rafa' && (record.stage === 'new' || (record.stage === 'contacted' && !record.verificationPlanned && !record.noContact));
+  app.innerHTML = '<div class="workspace"><article class="panel case-panel" aria-labelledby="case-title"><header class="detail-head"><div>' +
     '<h2 id="case-title" tabindex="-1">' + esc(scenario.title) + '</h2><p class="meta">' + esc(scenario.holder) + ' · ' +
     esc(scenario.segment) + ' · ' + esc(scenario.channel) + ' · ' + age + (age === 1 ? ' día' : ' días') + ' en etapa</p></div>' +
     button('Reiniciar caso', 'reset') + '</header>' + renderStage(record) + '<div class="detail-body">' + notice +
     renderAdvice(scenario, record) + '<section><h3 class="section-title">Próxima tarea</h3>' + renderNext(record) + '</section>' +
-    (scenario.id === 'rafa' && record.stage === 'new' ? '' :
+    (hideOperation ? '' :
       '<section><h3 class="section-title">Operar esta etapa</h3><div class="operate">' + renderOperation(scenario, record) + '</div></section>') +
     '<section>' + renderAgent(scenario, record) + '</section>' + renderEvidence(record) +
-    '<section><h3 class="section-title">Historial de la oportunidad</h3>' + renderHistory(record) + '</section></div></article></div>';
+    '<section><h3 class="section-title">Historial de la oportunidad</h3>' + renderHistory(record) + '</section></div></article>' +
+    renderSide() + '</div>' +
+    '<section class="metrics-block" aria-labelledby="metrics-title"><h2 id="metrics-title">Indicadores de la cartera</h2>' +
+    '<p class="meta">Se calculan con el historial de los tres casos ficticios.</p><div class="metrics">' +
+    metric('Oportunidades abiertas', dashboard.open) + metric('Tareas vencidas', dashboard.late) +
+    metricRate('Conversión a contrato', dashboard.conversion) + metricRate('Traspasos aceptados', dashboard.handoffs) +
+    metricRate('Activaciones', dashboard.activation) + metricRate('Renovaciones', dashboard.renewals) + '</div></section>';
   document.querySelector('#agent-details').addEventListener('toggle', event => { aiOpen = event.currentTarget.open; });
 }
 
@@ -320,7 +327,6 @@ function change(action, data) {
     return 'Corrida grabada seleccionada.';
   }
   const result = applyAction(store, scenario, action, data);
-  if (action === 'contact') aiOpen = true;
   return result.history.at(-1).description;
 }
 
@@ -336,7 +342,14 @@ function transact(action, data) {
   }
   const next = [...app.querySelectorAll('[data-action]')].find(element =>
     element.dataset.action === action && element.dataset.value === data.value && !element.disabled);
-  (next || app.querySelector('#case-title')).focus({ preventScroll: Boolean(next) });
+  const inPanel = { approveDraft: '#draft-field', suggestCorrection: '#correction-box [data-action]',
+    approveCorrection: '#correction-box [data-action]', revokeCorrection: '#correction-title' }[action];
+  const primary = app.querySelector(inPanel || '.detail-body .button.primary:not([disabled])');
+  const target = next || primary;
+  if (target && !feedback.isError) {
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: 'center', behavior: 'instant' });
+  } else (next || app.querySelector('#case-title')).focus({ preventScroll: Boolean(next) });
 }
 
 app.addEventListener('click', event => {

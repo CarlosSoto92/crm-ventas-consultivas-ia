@@ -42,8 +42,8 @@ ul { margin: 0; padding-left: 1.2rem; }
 .byline { display: block; font-size: .875rem; color: #c5d1e9; font-weight: 400; }
 .source-link { color: #e4ebff; font-size: .875rem; }
 .frame { max-width: 1344px; margin: auto; padding: 33px 32px 44px; }
-.intro { display: flex; align-items: flex-start; gap: 20px; justify-content: space-between; margin-bottom: 28px; }
-.intro h1 { font-size: clamp(2rem, 4.1vw, 3.18rem); letter-spacing: -.058em; line-height: 1.09; margin-bottom: 7px; }
+.intro { display: flex; align-items: flex-start; gap: 20px; justify-content: space-between; margin-bottom: 20px; }
+.intro h1 { font-size: clamp(1.75rem, 3vw, 2.4rem); letter-spacing: -.04em; line-height: 1.09; margin-bottom: 7px; }
 .intro p { color: var(--muted); }
 .environment { display: inline-flex; gap: 8px; align-items: center; white-space: nowrap; border-radius: 30px; padding: 6px 11px; background: var(--aqua); color: #174135; font-size: .875rem; font-weight: 650; }
 .environment span { width: 8px; height: 8px; border-radius: 50%; background: #20785e; }
@@ -141,7 +141,6 @@ details > .stack { margin-top: 10px; }
 
 textarea { width: 100%; min-height: 95px; resize: vertical; border: 1px solid #a6b4d0; border-radius: 8px; color: var(--ink); background: #fff; padding: 8px; font: inherit; }
 
-.intro-link { display: inline-block; margin-top: 8px; font-weight: 650; }
 .detail-body > section.advice { background: var(--blue-tint); border-color: #cad6ff; }
 .advice blockquote { margin: 0 0 10px; font-weight: 650; }
 .advice-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 10px; }
@@ -150,4 +149,25 @@ textarea { width: 100%; min-height: 95px; resize: vertical; border: 1px solid #a
 .advice .controls { margin-bottom: 8px; }
 @media (max-width: 690px) {
   .advice-facts { grid-template-columns: 1fr; gap: 8px; }
+}
+
+/* Pulida UX: el caso primero, las métricas después. */
+.intro p { max-width: 80ch; }
+.metrics-block { margin-top: 22px; }
+.metrics-block h2 { margin-bottom: 2px; }
+.metrics-block .meta { display: block; margin-bottom: 10px; }
+.metrics-block .metrics { margin-bottom: 0; }
+.advice blockquote { font-size: 1.08rem; }
+.advice-facts div { background: #fff; border: 1px solid #cad6ff; border-radius: 8px; padding: 7px 10px; }
+.advice .section-title { margin-bottom: 3px; }
+.advice blockquote { margin-bottom: 8px; }
+.advice-facts { gap: 8px; }
+.advice-facts .confirmed { border-left: 4px solid #2f8a6a; }
+.advice-facts .pending { border-left: 4px solid #b5651d; }
+@media (max-width: 690px) {
+  .workspace { grid-template-areas: "detail" "cases" "operations"; }
+  .intro h1 { font-size: 1.75rem; }
+  .stage-strip { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 12px; scrollbar-width: thin; }
+  .detail-head { padding-top: 14px; padding-bottom: 10px; }
+  .detail-body { padding-top: 13px; }
 }

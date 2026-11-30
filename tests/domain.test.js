@@ -141,7 +141,8 @@ test('la corrección cambia una salida exclusivamente con aprobación', () => {
 test('registrar una duda de Lucía deja próxima tarea y conserva el compromiso tras el diagnóstico', () => {
   const store = createStore(demoCases);
   assert.throws(() => operate(store, rafa, 'planVerification'), /conversación registrada/);
-  operate(store, rafa, 'contact');
+  const contacted = operate(store, rafa, 'contact');
+  assert.equal(contacted.task.label, 'Agendar la verificación de visitas a domicilio');
   const record = operate(store, rafa, 'planVerification');
   assert.equal(record.stage, 'contacted');
   assert.match(record.task.label, /retomar con Lucía/);
