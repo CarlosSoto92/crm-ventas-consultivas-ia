@@ -1,0 +1,12 @@
+{
+  "name": "crm-ventas-consultivas-ia",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "eval:record": "node eval/run.mjs record",
+    "eval:manual": "node eval/run.mjs manual",
+    "eval:replay": "node eval/run.mjs replay"
+  }
+}

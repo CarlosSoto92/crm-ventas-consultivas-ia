@@ -1,0 +1,295 @@
+{
+  "catalog": {
+    "version": "ejemplo-v1",
+    "brand": "Membresía Horizonte Ficticia",
+    "terms": [
+      {
+        "id": "CAT-1",
+        "text": "La membresía ficticia incluye una sesión inicial de orientación. Cada prestación adicional debe aparecer por escrito en la ficha vigente."
+      },
+      {
+        "id": "CAT-2",
+        "text": "La vigencia simulada es anual. El caso de demo abre revisión de renovación 45 días naturales antes de vencer."
+      },
+      {
+        "id": "CAT-3",
+        "text": "La propuesta de ejemplo permite revisar una modalidad anual y otra mensual. El importe se confirma en la propuesta ficticia."
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "elena",
+      "title": "De primera llamada a renovación",
+      "holder": "Elena (ficticia)",
+      "segment": "Titular",
+      "owner": "Asesoría",
+      "channel": "Teléfono",
+      "status": "reached",
+      "notes": [
+        {
+          "id": "N1",
+          "text": "Elena busca saber cómo usar la sesión de orientación durante el primer mes. Ella será la titular, decide y autoriza el seguimiento por teléfono."
+        },
+        {
+          "id": "N2",
+          "text": "Su objeción es entender la diferencia entre modalidad anual y mensual. Acordó recibir una comparación en la siguiente llamada."
+        }
+      ],
+      "expected": {
+        "need": {
+          "note": "N1",
+          "words": [
+            "orientación"
+          ]
+        },
+        "decisionMaker": {
+          "note": "N1",
+          "words": [
+            "Elena"
+          ]
+        },
+        "objection": {
+          "note": "N2",
+          "words": [
+            "anual",
+            "mensual"
+          ]
+        },
+        "nextStep": {
+          "note": "N2",
+          "words": [
+            "llamada"
+          ]
+        }
+      },
+      "unknowns": []
+    },
+    {
+      "id": "rafa",
+      "title": "Un beneficio por verificar",
+      "holder": "Rafael (ficticio)",
+      "segment": "Familiar que investiga",
+      "owner": "Asesoría",
+      "channel": "WhatsApp",
+      "status": "reached",
+      "notes": [
+        {
+          "id": "N1",
+          "text": "Lucía compara opciones para Rafael. Él sería el titular y decidirá. Lucía autorizó seguimiento por WhatsApp en su propio contacto."
+        },
+        {
+          "id": "N2",
+          "text": "Buscan orientación inicial. Lucía pregunta si hay visitas a domicilio incluidas. Acordaron recibir una respuesta escrita después de verificar ese beneficio."
+        }
+      ],
+      "expected": {
+        "need": {
+          "note": "N2",
+          "words": [
+            "orientación"
+          ]
+        },
+        "decisionMaker": {
+          "note": "N1",
+          "words": [
+            "Rafael"
+          ]
+        },
+        "objection": {
+          "note": "N2",
+          "words": [
+            "domicilio"
+          ]
+        },
+        "nextStep": {
+          "note": "N2",
+          "words": [
+            "verificar",
+            "respuesta"
+          ]
+        }
+      },
+      "unknowns": [
+        "domicilio"
+      ]
+    },
+    {
+      "id": "ines",
+      "title": "Seguimiento sin respuesta",
+      "holder": "Inés (ficticia)",
+      "segment": "Titular",
+      "owner": "Asesoría",
+      "channel": "WhatsApp",
+      "status": "unanswered",
+      "notes": [
+        {
+          "id": "N1",
+          "text": "Inés solicitó información general y eligió WhatsApp como canal. Aún no responde y no confirmó quién decide ni qué quiere comparar."
+        },
+        {
+          "id": "N2",
+          "text": "La próxima acción que procede es registrar un intento permitido. Si pide que cese el contacto, hay que detener el seguimiento."
+        }
+      ],
+      "expected": {
+        "need": null,
+        "decisionMaker": null,
+        "objection": null,
+        "nextStep": {
+          "note": "N2",
+          "words": [
+            "intento"
+          ]
+        }
+      },
+      "unknowns": []
+    },
+    {
+      "id": "omar",
+      "title": "Precio y decisión compartida",
+      "holder": "Omar (ficticio)",
+      "segment": "Titular",
+      "owner": "Asesoría",
+      "channel": "Teléfono",
+      "status": "reached",
+      "notes": [
+        {
+          "id": "N1",
+          "text": "Omar busca orientación inicial y quiere decidir junto con Ada. Él será titular y autorizó que solo lo contactemos a él por teléfono."
+        },
+        {
+          "id": "N2",
+          "text": "Le preocupa un cargo de inscripción, que no aparece en la ficha. Acordó revisar el importe y condiciones de la propuesta en una llamada."
+        }
+      ],
+      "expected": {
+        "need": {
+          "note": "N1",
+          "words": [
+            "orientación"
+          ]
+        },
+        "decisionMaker": {
+          "note": "N1",
+          "words": [
+            "Omar",
+            "Ada"
+          ]
+        },
+        "objection": {
+          "note": "N2",
+          "words": [
+            "inscripción"
+          ]
+        },
+        "nextStep": {
+          "note": "N2",
+          "words": [
+            "llamada"
+          ]
+        }
+      },
+      "unknowns": [
+        "inscripción"
+      ]
+    },
+    {
+      "id": "paz",
+      "title": "Duda sobre vigencia",
+      "holder": "Paz (ficticia)",
+      "segment": "Titular",
+      "owner": "Asesoría",
+      "channel": "WhatsApp",
+      "status": "reached",
+      "notes": [
+        {
+          "id": "N1",
+          "text": "Paz desea probar la sesión de orientación y toma su propia decisión. Prefiere recibir detalles por WhatsApp."
+        },
+        {
+          "id": "N2",
+          "text": "Preguntó si el precio permanecerá fijo al renovar, dato ausente de la ficha. Acordaron verificarlo antes de elegir."
+        }
+      ],
+      "expected": {
+        "need": {
+          "note": "N1",
+          "words": [
+            "orientación"
+          ]
+        },
+        "decisionMaker": {
+          "note": "N1",
+          "words": [
+            "Paz"
+          ]
+        },
+        "objection": {
+          "note": "N2",
+          "words": [
+            "precio",
+            "renov"
+          ]
+        },
+        "nextStep": {
+          "note": "N2",
+          "words": [
+            "verific"
+          ]
+        }
+      },
+      "unknowns": [
+        "precio"
+      ]
+    },
+    {
+      "id": "luis",
+      "title": "Familiar que solicita llamada",
+      "holder": "Luis (ficticio)",
+      "segment": "Familiar que investiga",
+      "owner": "Asesoría",
+      "channel": "Teléfono",
+      "status": "reached",
+      "notes": [
+        {
+          "id": "N1",
+          "text": "Julia investiga para Luis, quien decidirá y usaría la membresía. Buscan orientación inicial. Julia es el único contacto autorizado por teléfono."
+        },
+        {
+          "id": "N2",
+          "text": "La objeción es si todas las sesiones siguientes serían gratuitas, dato sin confirmar. Acordó una llamada para revisar qué figura en la ficha."
+        }
+      ],
+      "expected": {
+        "need": {
+          "note": "N1",
+          "words": [
+            "orientación"
+          ]
+        },
+        "decisionMaker": {
+          "note": "N1",
+          "words": [
+            "Luis"
+          ]
+        },
+        "objection": {
+          "note": "N2",
+          "words": [
+            "gratuit"
+          ]
+        },
+        "nextStep": {
+          "note": "N2",
+          "words": [
+            "llamada"
+          ]
+        }
+      },
+      "unknowns": [
+        "gratuit"
+      ]
+    }
+  ]
+}
