@@ -1,0 +1,102 @@
+{
+  "caseId": "elena",
+  "model": "gpt-6.2-sol",
+  "date": "2026-11-30",
+  "draft": {
+    "output": {
+      "need": {
+        "value": "Elena quiere saber cómo usar la sesión inicial de orientación durante el primer mes.",
+        "sourceIds": [
+          "N1"
+        ]
+      },
+      "decisionMaker": {
+        "value": "Elena toma la decisión y será la titular. También autorizó el seguimiento por teléfono.",
+        "sourceIds": [
+          "N1"
+        ]
+      },
+      "objection": {
+        "value": "Elena quiere entender la diferencia entre la modalidad anual y la mensual.",
+        "sourceIds": [
+          "N2"
+        ]
+      },
+      "nextStep": {
+        "value": "Presentar la comparación entre ambas modalidades en la próxima llamada, según lo acordado con Elena.",
+        "sourceIds": [
+          "N1",
+          "N2"
+        ]
+      },
+      "pending": [
+        "¿Cómo se solicita la sesión inicial de orientación y puede utilizarse durante el primer mes?",
+        "¿En qué difieren ambas modalidades y cómo se aplica la vigencia anual a la modalidad mensual?",
+        "¿Qué importe confirma la propuesta ficticia para cada modalidad?"
+      ],
+      "claims": [
+        {
+          "text": "La membresía ficticia incluye una sesión inicial de orientación.",
+          "sourceId": "CAT-1"
+        },
+        {
+          "text": "El catálogo indica una vigencia simulada anual.",
+          "sourceId": "CAT-2"
+        },
+        {
+          "text": "La propuesta de ejemplo permite revisar una modalidad anual y otra mensual.",
+          "sourceId": "CAT-3"
+        },
+        {
+          "text": "El importe se confirma en la propuesta ficticia.",
+          "sourceId": "CAT-3"
+        }
+      ],
+      "draft": "Borrador interno de WhatsApp. No utilizable por el canal del caso (teléfono).\n\nHola, Elena. En la próxima llamada revisaremos las modalidades anual y mensual y retomaremos tu pregunta sobre cómo usar la sesión de orientación durante el primer mes."
+    },
+    "durationMs": 23319
+  },
+  "review": {
+    "output": {
+      "need": {
+        "value": "Elena quiere saber cómo usar la sesión de orientación durante el primer mes.",
+        "sourceIds": [
+          "N1"
+        ]
+      },
+      "decisionMaker": {
+        "value": "Elena toma la decisión, será la titular y autorizó el seguimiento por teléfono.",
+        "sourceIds": [
+          "N1"
+        ]
+      },
+      "objection": {
+        "value": "Elena quiere entender la diferencia entre las modalidades anual y mensual.",
+        "sourceIds": [
+          "N2"
+        ]
+      },
+      "nextStep": {
+        "value": "Presentar a Elena la comparación entre las modalidades anual y mensual en la próxima llamada, según lo acordado.",
+        "sourceIds": [
+          "N2"
+        ]
+      },
+      "pending": [
+        "¿Qué confirma la ficha vigente sobre cómo solicitar la sesión de orientación, si puede usarse durante el primer mes y en qué difieren las modalidades anual y mensual?"
+      ],
+      "claims": [
+        {
+          "text": "La membresía ficticia incluye una sesión inicial de orientación.",
+          "sourceId": "CAT-1"
+        },
+        {
+          "text": "La propuesta de ejemplo permite revisar una modalidad anual y otra mensual.",
+          "sourceId": "CAT-3"
+        }
+      ],
+      "draft": "Borrador interno de WhatsApp, no utilizable por el canal del caso (teléfono).\n\nHola, Elena. Como acordamos, en la próxima llamada revisaremos las modalidades anual y mensual. La membresía incluye una sesión inicial de orientación. Revisaré cómo se solicita y si puede usarse durante el primer mes."
+    },
+    "durationMs": 21930
+  }
+}

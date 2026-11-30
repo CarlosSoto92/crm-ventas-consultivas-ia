@@ -1,0 +1,95 @@
+{
+  "caseId": "luis",
+  "model": "gpt-6.2-sol",
+  "date": "2026-11-30",
+  "draft": {
+    "output": {
+      "need": {
+        "value": "Julia y Luis buscan orientación inicial.",
+        "sourceIds": [
+          "N1"
+        ]
+      },
+      "decisionMaker": {
+        "value": "Luis tomará la decisión y sería quien usaría la membresía. Julia está investigando para él y es el único contacto autorizado por teléfono.",
+        "sourceIds": [
+          "N1"
+        ]
+      },
+      "objection": {
+        "value": "Quieren saber si todas las sesiones posteriores serían gratuitas. Esto sigue sin confirmarse.",
+        "sourceIds": [
+          "N2"
+        ]
+      },
+      "nextStep": {
+        "value": "En la llamada acordada con Julia, revisar qué indica la ficha vigente sobre las sesiones posteriores y su costo.",
+        "sourceIds": [
+          "N1",
+          "N2"
+        ]
+      },
+      "pending": [
+        "¿Qué sesiones posteriores, si las hay, figuran en la ficha vigente y cuáles se incluyen sin costo adicional?",
+        "¿Quién sería el titular de la membresía?",
+        "¿En qué fecha y a qué hora será la llamada acordada?"
+      ],
+      "claims": [
+        {
+          "text": "La membresía incluye una sesión inicial de orientación.",
+          "sourceId": "CAT-1"
+        },
+        {
+          "text": "Cada prestación adicional debe figurar por escrito en la ficha vigente.",
+          "sourceId": "CAT-1"
+        }
+      ],
+      "draft": "Borrador interno de WhatsApp. No utilizable por el canal del caso (teléfono).\n\nHola, Julia. La membresía incluye una sesión inicial de orientación. En la llamada que acordamos, revisaremos qué dice la ficha vigente sobre las sesiones posteriores y si tienen algún costo."
+    },
+    "durationMs": 19509
+  },
+  "review": {
+    "output": {
+      "need": {
+        "value": "Buscan orientación inicial para Luis.",
+        "sourceIds": [
+          "N1"
+        ]
+      },
+      "decisionMaker": {
+        "value": "Luis tomará la decisión y sería quien usaría la membresía.",
+        "sourceIds": [
+          "N1"
+        ]
+      },
+      "objection": {
+        "value": "La duda es si todas las sesiones posteriores serían gratuitas. Sigue sin confirmarse.",
+        "sourceIds": [
+          "N2"
+        ]
+      },
+      "nextStep": {
+        "value": "En la llamada acordada, revisar con Julia qué indica la ficha vigente sobre las sesiones posteriores y su costo. Julia es el único contacto autorizado por teléfono.",
+        "sourceIds": [
+          "N1",
+          "N2"
+        ]
+      },
+      "pending": [
+        "¿Qué sesiones posteriores, si las hay, figuran en la ficha vigente y cuáles se incluyen sin costo adicional?"
+      ],
+      "claims": [
+        {
+          "text": "La membresía ficticia incluye una sesión inicial de orientación.",
+          "sourceId": "CAT-1"
+        },
+        {
+          "text": "Cada prestación adicional debe figurar por escrito en la ficha vigente.",
+          "sourceId": "CAT-1"
+        }
+      ],
+      "draft": "Borrador interno de WhatsApp. No utilizable por el canal del caso (teléfono).\n\nHola, Julia. La membresía incluye una sesión inicial de orientación. En la llamada acordada podemos revisar si la ficha vigente indica qué sesiones posteriores hay y si todas se incluyen sin costo adicional."
+    },
+    "durationMs": 22930
+  }
+}

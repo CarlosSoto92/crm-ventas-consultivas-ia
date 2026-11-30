@@ -1,0 +1,89 @@
+{
+  "caseId": "rafa",
+  "model": "gpt-6.2-sol",
+  "date": "2026-11-30",
+  "draft": {
+    "output": {
+      "need": {
+        "value": "Buscan orientación inicial para Rafael.",
+        "sourceIds": [
+          "N1",
+          "N2"
+        ]
+      },
+      "decisionMaker": {
+        "value": "Rafael tomará la decisión y sería el titular. Lucía compara opciones para él.",
+        "sourceIds": [
+          "N1"
+        ]
+      },
+      "objection": {
+        "value": "Lucía pregunta si la membresía incluye visitas a domicilio.",
+        "sourceIds": [
+          "N2"
+        ]
+      },
+      "nextStep": {
+        "value": "Verificar en la ficha vigente si se incluyen visitas a domicilio y responder por escrito a Lucía en el contacto de WhatsApp que autorizó.",
+        "sourceIds": [
+          "N1",
+          "N2",
+          "CAT-1"
+        ]
+      },
+      "pending": [
+        "¿La ficha vigente indica por escrito que la membresía incluye visitas a domicilio?"
+      ],
+      "claims": [
+        {
+          "text": "La Membresía Horizonte Ficticia incluye una sesión inicial de orientación.",
+          "sourceId": "CAT-1"
+        }
+      ],
+      "draft": "Borrador interno para WhatsApp\n\nHola, Lucía. La Membresía Horizonte Ficticia incluye una sesión inicial de orientación. En cuanto revise la ficha vigente, te responderé por aquí si incluye visitas a domicilio."
+    },
+    "durationMs": 16075
+  },
+  "review": {
+    "output": {
+      "need": {
+        "value": "Buscan orientación inicial para Rafael.",
+        "sourceIds": [
+          "N1",
+          "N2"
+        ]
+      },
+      "decisionMaker": {
+        "value": "Rafael tomará la decisión y sería el titular.",
+        "sourceIds": [
+          "N1"
+        ]
+      },
+      "objection": {
+        "value": "Lucía pregunta si la membresía incluye visitas a domicilio.",
+        "sourceIds": [
+          "N2"
+        ]
+      },
+      "nextStep": {
+        "value": "Verificar en la ficha vigente si la membresía incluye visitas a domicilio y responder por escrito a Lucía en el contacto de WhatsApp que ella autorizó.",
+        "sourceIds": [
+          "N1",
+          "N2",
+          "CAT-1"
+        ]
+      },
+      "pending": [
+        "¿La ficha vigente indica por escrito que la membresía incluye visitas a domicilio?"
+      ],
+      "claims": [
+        {
+          "text": "La Membresía Horizonte Ficticia incluye una sesión inicial de orientación.",
+          "sourceId": "CAT-1"
+        }
+      ],
+      "draft": "Borrador interno para WhatsApp\n\nHola, Lucía. La Membresía Horizonte Ficticia incluye una sesión inicial de orientación. Revisaré la ficha vigente y te responderé por aquí para aclarar si las visitas a domicilio están incluidas."
+    },
+    "durationMs": 16774
+  }
+}
