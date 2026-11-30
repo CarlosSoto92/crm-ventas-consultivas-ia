@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const { catalog, cases } = await readJson(join(root, 'data/cases.json'));
 const schema = join(root, 'eval/schema.json');
-const model = process.env.CRM_EVAL_MODEL || 'gpt-5.5';
+const model = process.env.CRM_EVAL_MODEL || 'gpt-6.2-sol';
 const outputDir = join(root, '.eval');
 const mode = process.argv[2];
 const filter = process.argv[3];
