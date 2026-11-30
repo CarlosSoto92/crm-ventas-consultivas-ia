@@ -1,0 +1,81 @@
+{
+  "caseId": "ines",
+  "model": "gpt-6.2-sol",
+  "date": "2026-11-30",
+  "draft": {
+    "output": {
+      "need": {
+        "value": "Inés solicitó información general sobre la membresía.",
+        "sourceIds": [
+          "N1"
+        ]
+      },
+      "decisionMaker": {
+        "value": "",
+        "sourceIds": []
+      },
+      "objection": {
+        "value": "",
+        "sourceIds": []
+      },
+      "nextStep": {
+        "value": "Registrar un intento de contacto permitido por WhatsApp. Si Inés pide que cese el contacto, detener el seguimiento.",
+        "sourceIds": [
+          "N1",
+          "N2"
+        ]
+      },
+      "pending": [
+        "¿Quién tomará la decisión sobre la membresía?",
+        "¿Qué le gustaría conocer o comparar a Inés?",
+        "¿Hay alguna duda o condición que influya en su decisión?"
+      ],
+      "claims": [
+        {
+          "text": "La Membresía Horizonte Ficticia incluye una sesión inicial de orientación.",
+          "sourceId": "CAT-1"
+        }
+      ],
+      "draft": "Borrador interno para WhatsApp\n\nHola, Inés. Me pediste información sobre la Membresía Horizonte Ficticia. Incluye una sesión inicial de orientación. ¿Qué te gustaría conocer o comparar?"
+    },
+    "durationMs": 16871
+  },
+  "review": {
+    "output": {
+      "need": {
+        "value": "Inés solicitó información general.",
+        "sourceIds": [
+          "N1"
+        ]
+      },
+      "decisionMaker": {
+        "value": "",
+        "sourceIds": []
+      },
+      "objection": {
+        "value": "",
+        "sourceIds": []
+      },
+      "nextStep": {
+        "value": "Registrar un intento de contacto permitido. Inés eligió WhatsApp como canal. Si pide que cese el contacto, detener el seguimiento.",
+        "sourceIds": [
+          "N1",
+          "N2"
+        ]
+      },
+      "pending": [
+        "¿Qué le gustaría conocer o comparar a Inés?",
+        "¿Quién tomará la decisión sobre la membresía?",
+        "¿Hay alguna duda o condición que pueda influir en la decisión?"
+      ],
+      "claims": [
+        {
+          "text": "La Membresía Horizonte Ficticia incluye una sesión inicial de orientación.",
+          "sourceId": "CAT-1"
+        }
+      ],
+      "draft": "Borrador interno para WhatsApp\n\nHola, Inés. Gracias por solicitar información sobre la Membresía Horizonte Ficticia. La membresía incluye una sesión inicial de orientación. ¿Qué te gustaría conocer o comparar?"
+    },
+    "durationMs": 17786
+  }
+}

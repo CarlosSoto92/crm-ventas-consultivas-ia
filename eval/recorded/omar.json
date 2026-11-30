@@ -1,0 +1,91 @@
+{
+  "caseId": "omar",
+  "model": "gpt-6.2-sol",
+  "date": "2026-11-30",
+  "draft": {
+    "output": {
+      "need": {
+        "value": "Omar busca orientación inicial.",
+        "sourceIds": [
+          "N1"
+        ]
+      },
+      "decisionMaker": {
+        "value": "Omar quiere decidir junto con Ada. Omar será el titular y es el único contacto autorizado, exclusivamente por teléfono.",
+        "sourceIds": [
+          "N1"
+        ]
+      },
+      "objection": {
+        "value": "A Omar le preocupa un posible cargo de inscripción. La ficha no lo menciona.",
+        "sourceIds": [
+          "N2"
+        ]
+      },
+      "nextStep": {
+        "value": "Llamar únicamente a Omar para revisar el importe y las condiciones de la propuesta, como acordaron, y aclarar si existe un cargo de inscripción.",
+        "sourceIds": [
+          "N1",
+          "N2"
+        ]
+      },
+      "pending": [
+        "¿Existe un cargo de inscripción? Si aplica, ¿cuánto es y cuándo se cobra?",
+        "¿Qué importe y condiciones indica la propuesta para cada modalidad?",
+        "¿Qué fecha y horario le convienen a Omar para la llamada?"
+      ],
+      "claims": [
+        {
+          "text": "La membresía incluye una sesión inicial de orientación.",
+          "sourceId": "CAT-1"
+        },
+        {
+          "text": "Se pueden revisar las modalidades anual y mensual. El importe se confirma en la propuesta.",
+          "sourceId": "CAT-3"
+        }
+      ],
+      "draft": "Borrador interno de WhatsApp no utilizable en este caso. El único canal autorizado es el teléfono.\n\nHola, Omar. La membresía incluye una sesión inicial de orientación. En la llamada revisamos el importe y las condiciones de la propuesta y aclaramos si hay un cargo de inscripción, para que puedas decidir con Ada."
+    },
+    "durationMs": 21203
+  },
+  "review": {
+    "output": {
+      "need": {
+        "value": "Omar busca orientación inicial.",
+        "sourceIds": [
+          "N1"
+        ]
+      },
+      "decisionMaker": {
+        "value": "Omar quiere decidir junto con Ada. Omar será el titular y es el único contacto autorizado, exclusivamente por teléfono.",
+        "sourceIds": [
+          "N1"
+        ]
+      },
+      "objection": {
+        "value": "A Omar le preocupa un posible cargo de inscripción. La ficha no indica si aplica.",
+        "sourceIds": [
+          "N2"
+        ]
+      },
+      "nextStep": {
+        "value": "Revisar el importe y las condiciones de la propuesta en la llamada acordada con Omar y verificar si la propuesta contempla un cargo de inscripción.",
+        "sourceIds": [
+          "N1",
+          "N2"
+        ]
+      },
+      "pending": [
+        "¿La propuesta contempla un cargo de inscripción y, de ser así, cuál es su importe?"
+      ],
+      "claims": [
+        {
+          "text": "La membresía ficticia incluye una sesión inicial de orientación.",
+          "sourceId": "CAT-1"
+        }
+      ],
+      "draft": "Borrador interno de WhatsApp, no utilizable en este caso. El teléfono es el único canal autorizado.\n\nHola, Omar. La membresía incluye una sesión inicial de orientación. En la llamada acordada revisaremos el importe y las condiciones de la propuesta y verificaremos si contempla un cargo de inscripción."
+    },
+    "durationMs": 21135
+  }
+}

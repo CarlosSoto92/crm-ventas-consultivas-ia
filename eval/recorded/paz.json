@@ -1,0 +1,83 @@
+{
+  "caseId": "paz",
+  "model": "gpt-6.2-sol",
+  "date": "2026-11-30",
+  "draft": {
+    "output": {
+      "need": {
+        "value": "Paz quiere probar la sesión de orientación y prefiere recibir los detalles por WhatsApp.",
+        "sourceIds": [
+          "N1"
+        ]
+      },
+      "decisionMaker": {
+        "value": "Paz toma su propia decisión.",
+        "sourceIds": [
+          "N1"
+        ]
+      },
+      "objection": {
+        "value": "Paz preguntó si el precio se mantendrá fijo al renovar.",
+        "sourceIds": [
+          "N2"
+        ]
+      },
+      "nextStep": {
+        "value": "Verificar si el precio se mantiene fijo al renovar antes de que Paz elija.",
+        "sourceIds": [
+          "N2"
+        ]
+      },
+      "pending": [
+        "¿El precio se mantiene fijo al renovar?"
+      ],
+      "claims": [
+        {
+          "text": "La membresía incluye una sesión inicial de orientación.",
+          "sourceId": "CAT-1"
+        }
+      ],
+      "draft": "Hola, Paz. La membresía incluye una sesión inicial de orientación. Como acordamos, queda pendiente confirmar si el precio se mantiene al renovar para que puedas decidir."
+    },
+    "durationMs": 14698
+  },
+  "review": {
+    "output": {
+      "need": {
+        "value": "Paz quiere probar la sesión de orientación y prefiere recibir los detalles por WhatsApp.",
+        "sourceIds": [
+          "N1"
+        ]
+      },
+      "decisionMaker": {
+        "value": "Paz toma su propia decisión.",
+        "sourceIds": [
+          "N1"
+        ]
+      },
+      "objection": {
+        "value": "Paz preguntó si el precio se mantendrá fijo al renovar.",
+        "sourceIds": [
+          "N2"
+        ]
+      },
+      "nextStep": {
+        "value": "Verificar si el precio se mantendrá fijo al renovar antes de que Paz decida.",
+        "sourceIds": [
+          "N2"
+        ]
+      },
+      "pending": [
+        "¿El precio se mantendrá fijo al renovar?"
+      ],
+      "claims": [
+        {
+          "text": "La membresía ficticia incluye una sesión inicial de orientación.",
+          "sourceId": "CAT-1"
+        }
+      ],
+      "draft": "Borrador interno para WhatsApp\n\nHola, Paz. La membresía incluye una sesión inicial de orientación. Como acordamos, antes de que decidas queda por verificar si el precio se mantendrá fijo al renovar."
+    },
+    "durationMs": 15219
+  }
+}
