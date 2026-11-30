@@ -34,6 +34,14 @@ Las tasas usan el historial de los casos incluidos. Una etapa posterior conserva
 
 ## Qué amplifica la IA
 
-A partir de las notas y del catálogo vigente, propone una ficha, preguntas abiertas, un siguiente paso y un borrador. Las referencias N identifican notas y las CAT identifican condiciones. Asesoría coteja las referencias con las fuentes, edita el texto y guarda su revisión interna. El ejercicio conserva tanto el primer borrador como la salida revisada. Una corrección aprobada puede verse aplicada en el ejemplo de visitas a domicilio. Al retirarla, la demo vuelve a mostrar la salida original.
+La persona que asesora escucha, comprueba las condiciones en la ficha vigente, acuerda el próximo paso y realiza cada contacto. La IA ayuda a ordenar las notas, detectar dudas pendientes y preparar un borrador interno. Las referencias N identifican notas y las CAT identifican condiciones. El asesor contrasta ambas fuentes y decide cómo responder.
+
+En el caso de Lucía, la ficha confirma una sesión inicial y deja abierta la pregunta sobre visitas a domicilio. El asesor puede agendar la verificación y asignarse la respuesta por el canal autorizado. Guardar un borrador registra una revisión interna. La demo también permite comparar la primera salida con la revisada y ver cómo se aplica una corrección aprobada.
+
+## Adaptación a las herramientas del equipo
+
+1. Acordar con ventas y posventa qué campos se registran en el CRM actual, quién recibe los pendientes y cómo se comprueba el próximo paso.
+2. Probar con la herramienta de IA que la empresa autorice, usando casos ficticios, fichas vigentes y las reglas de acceso del equipo.
+3. Revisar si el asesor recupera mejor el contexto y si bajan los seguimientos omitidos y las condiciones sin verificar. Ajustar las instrucciones con ejemplos revisados por el equipo. La decisión y cada contacto siguen a cargo del asesor.
 
 El navegador conserva la sesión local. Reiniciar un caso elimina sus cambios e historial y conserva el reloj compartido. El flujo carece de integraciones externas y usa únicamente el catálogo ficticio.

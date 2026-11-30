@@ -137,6 +137,27 @@ function renderNext(record) {
     esc(record.task.owner) + '</p></div><p class="due">' + time(record.task.due, longDate) + '</p></div>';
 }
 
+function renderAdvice(scenario, record) {
+  if (scenario.id !== 'rafa') return '';
+  const canSchedule = ['contacted', 'diagnosed'].includes(record.stage) && !record.verificationPlanned;
+  const scheduled = record.verificationPlanned && ['contacted', 'diagnosed', 'proposal'].includes(record.stage);
+  const verification = record.noContact ? 'Lucía pidió detener el contacto. Cancelé el seguimiento pendiente.' :
+    'La ficha confirma una sesión inicial. Consultaré si incluye visitas a domicilio y retomaré la conversación con Lucía.';
+  return '<section class="advice" aria-labelledby="advice-title">' +
+    '<h3 class="section-title" id="advice-title">La consulta de Lucía</h3>' +
+    '<blockquote>¿La membresía incluye visitas a domicilio para Rafael?</blockquote>' +
+    '<dl class="advice-facts">' +
+    '<div><dt>Lo que escuché</dt><dd>Rafael busca orientación inicial y tomará la decisión. Lucía investiga por él y autorizó que la contactara por WhatsApp.</dd></div>' +
+    '<div><dt>' + (record.noContact ? 'Decisión de contacto' : 'Lo que voy a verificar') + '</dt><dd>' + verification + '</dd></div>' +
+    '</dl>' +
+    (record.stage === 'new' ? '<div class="controls">' +
+      button('Registrar la conversación', 'contact', { emphasis: 'primary' }) +
+      button('Detener contacto', 'stop', { emphasis: 'danger' }) + '</div>' : '') +
+    (canSchedule ? '<div class="controls">' + button('Agendar verificación y seguimiento', 'planVerification', { emphasis: 'primary' }) + '</div>' : '') +
+    (scheduled ? '<p class="meta">Verificación agendada. Consulta el responsable y la fecha en Próxima tarea.</p>' : '') +
+    '<p class="meta">La IA organiza las notas y prepara un borrador interno. El asesor verifica la información, decide el próximo paso y realiza el contacto.</p></section>';
+}
+
 function renderOperation(scenario, record) {
   const stop = button('Detener contacto', 'stop', { emphasis: 'danger' });
   switch (record.stage) {
@@ -224,7 +245,7 @@ function renderAgent(scenario, record) {
       button('Revisión', 'replay', { value: 'review', disabled: resultMode === 'review' }) +
       '<span class="meta">' + esc(recording.model) + ' · ' + esc(recording.date) + '</span></div>' +
       '<dl class="data-grid">' + facts + '</dl><h3>Por confirmar</h3>' + pending +
-      '<h3>Condiciones citadas</h3>' + claims +
+      '<h3>Qué dice la ficha</h3>' + claims +
       '<h3>Borrador de WhatsApp para revisión interna</h3><p class="draft">' + esc(modelOutput.draft) + '</p>';
     if (scenario.channel !== 'WhatsApp') output += '<p class="meta">El canal autorizado del caso es teléfono. El WhatsApp sirve para comparar salidas.</p>';
     const candidate = followUpAfterCorrection(record, modelOutput.draft);
@@ -235,11 +256,11 @@ function renderAgent(scenario, record) {
       output += '<form class="stack box" data-form="approveDraft"><label for="draft-field"><strong>Editar borrador ficticio</strong></label>' +
         '<textarea id="draft-field" name="text" rows="4" required maxlength="1200">' + esc(record.reviewedDraft?.text ?? candidate) +
         '</textarea><label class="option"><input type="checkbox" name="checked" required> Contrasté el texto con la ficha y el canal autorizado</label>' +
-        '<div class="controls">' + submit('Guardar revisión interna') +
+        '<div class="controls">' + submit('Guardar borrador revisado') +
         (record.reviewedDraft ? pill('Guardada en este navegador', true) : '') + '</div></form>';
     }
   }
-  return '<details id="agent-details"' + (aiOpen ? ' open' : '') + '><summary>Asistencia de IA y notas del caso</summary>' +
+  return '<details id="agent-details"' + (aiOpen ? ' open' : '') + '><summary>Ver notas y borrador interno</summary>' +
     '<div class="stack"><div class="box">' + notes + '</div>' + output + renderCorrection(record) + '</div></details>';
 }
 
@@ -275,8 +296,9 @@ function render() {
     '<h2 id="case-title" tabindex="-1">' + esc(scenario.title) + '</h2><p class="meta">' + esc(scenario.holder) + ' · ' +
     esc(scenario.segment) + ' · ' + esc(scenario.channel) + ' · ' + age + (age === 1 ? ' día' : ' días') + ' en etapa</p></div>' +
     button('Reiniciar caso', 'reset') + '</header>' + renderStage(record) + '<div class="detail-body">' + notice +
-    '<section><h3 class="section-title">Próxima tarea</h3>' + renderNext(record) + '</section>' +
-    '<section><h3 class="section-title">Operar esta etapa</h3><div class="operate">' + renderOperation(scenario, record) + '</div></section>' +
+    renderAdvice(scenario, record) + '<section><h3 class="section-title">Próxima tarea</h3>' + renderNext(record) + '</section>' +
+    (scenario.id === 'rafa' && record.stage === 'new' ? '' :
+      '<section><h3 class="section-title">Operar esta etapa</h3><div class="operate">' + renderOperation(scenario, record) + '</div></section>') +
     '<section>' + renderAgent(scenario, record) + '</section>' + renderEvidence(record) +
     '<section><h3 class="section-title">Historial de la oportunidad</h3>' + renderHistory(record) + '</section></div></article></div>';
   document.querySelector('#agent-details').addEventListener('toggle', event => { aiOpen = event.currentTarget.open; });
@@ -356,7 +378,7 @@ app.addEventListener('submit', event => {
 async function start() {
   const fixture = await json('../data/cases.json');
   catalog = fixture.catalog;
-  cases = fixture.cases.slice(0, 3);
+  cases = ['rafa', 'elena', 'ines'].map(id => fixture.cases.find(item => item.id === id));
   store = loadStore(readStorage(), cases);
   const requested = new URLSearchParams(location.search).get('caso');
   if (cases.some(item => item.id === requested)) store.selected = requested;
@@ -366,6 +388,7 @@ async function start() {
   }));
   recordings = Object.fromEntries(replayPairs);
   render();
+  if (location.hash === '#case-title') app.querySelector('#case-title').focus();
 }
 
 start().catch(() => {

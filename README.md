@@ -2,14 +2,17 @@
 
 **[Probar la demo](https://carlossoto92.github.io/crm-ventas-consultivas-ia/)** · [Ejecutar en local](#ejecutar-en-local)
 
-Portafolio de **Carlos Soto Santis**. El ejercicio lleva una oportunidad de membresía desde la primera llamada hasta la renovación. Carlos define qué preguntas debe responder el diagnóstico, qué evidencia permite avanzar y cómo se mide la cartera. La IA prepara una ficha y un borrador de seguimiento a partir de las notas. El asesor revisa las fuentes y registra su decisión.
+Portafolio de **Carlos Soto Santis**. La primera escena muestra cómo atiendo una duda de una familia, verifico qué incluye su membresía y dejo acordado el seguimiento. La IA me ayuda a organizar lo que escuché y a preparar un borrador interno. Yo verifico las condiciones y realizo cada contacto.
 
 ## Recorrido de dos minutos
 
-1. Abre **De primera llamada a renovación**. Registra el contacto, confirma las cuatro respuestas del diagnóstico y selecciona una condición de la ficha.
-2. Registra firma y cobro simulados. Entrega el expediente, acéptalo como Posventa y activa la membresía.
-3. Salta a la revisión de renovación y registra el resultado. El tablero actualiza tareas e indicadores.
-4. Abre **Un beneficio por verificar** para comparar primer borrador, revisión y corrección aprobada. **Seguimiento sin respuesta** muestra cómo cerrar o detener el contacto.
+1. Abre **Un beneficio por verificar**. Lucía pregunta si la membresía incluye visitas a domicilio para Rafael. Registra la conversación e identifica quién decide y a quién puedes contactar.
+2. Agenda la verificación. Revisa en **Próxima tarea** quién responderá, cuándo y qué falta confirmar. En **Ver notas y borrador interno** puedes contrastar la respuesta con sus fuentes y guardar tu revisión.
+3. Para ver el resto de la operación, **De primera llamada a renovación** recorre firma, cobro, posventa y renovación. **Seguimiento sin respuesta** muestra cómo respetar una solicitud de detener contacto.
+
+## Cómo lo adaptaría a un equipo comercial
+
+Trabajaría en el CRM que ya usa el equipo y con la herramienta de IA que la empresa autorice. Empezaría por acordar qué registrar después de cada conversación, qué ficha consultar para verificar una condición y quién se hace cargo del siguiente paso. Probaría el flujo con casos ficticios antes de usarlo en la operación. El asesor realiza cada contacto.
 
 La web opera sobre casos y un catálogo ficticios. Las salidas etiquetadas **Corrida grabada** provienen de ejecuciones de Codex CLI. El reloj, los estados, la aprobación de correcciones y la edición del borrador funcionan en el navegador.
 
