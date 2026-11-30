@@ -139,7 +139,7 @@ export function applyAction(store, scenario, action, data = {}) {
       assertStage('new');
       guard(scenario.status === 'reached' && !item.noContact, 'El escenario no tiene contacto efectivo.');
       log(item, date, 'Contacto efectivo mediante ' + scenario.channel);
-      stage(item, date, 'contacted', next('Confirmar diagnóstico y próximo paso', OWNER.sales, 'contact'));
+      stage(item, date, 'contacted', next(scenario.firstTask ?? 'Confirmar diagnóstico y próximo paso', OWNER.sales, 'contact'));
       break;
     case 'attempt': {
       assertStage('new');

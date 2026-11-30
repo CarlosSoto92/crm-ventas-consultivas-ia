@@ -7,7 +7,7 @@ Portafolio de **Carlos Soto Santis**. La primera escena muestra cómo atiendo un
 ## Recorrido de dos minutos
 
 1. Abre **Un beneficio por verificar**. Lucía pregunta si la membresía incluye visitas a domicilio para Rafael. Registra la conversación e identifica quién decide y a quién puedes contactar.
-2. Agenda la verificación. Revisa en **Próxima tarea** quién responderá, cuándo y qué falta confirmar. En **Ver notas y borrador interno** puedes contrastar la respuesta con sus fuentes y guardar tu revisión.
+2. Agenda la verificación. Revisa en **Próxima tarea** quién responderá, cuándo y qué falta confirmar. En **Ver cómo ayuda la IA** puedes contrastar la respuesta con sus fuentes y guardar tu revisión.
 3. Para ver el resto de la operación, **De primera llamada a renovación** recorre firma, cobro, posventa y renovación. **Seguimiento sin respuesta** muestra cómo respetar una solicitud de detener contacto.
 
 ## Cómo lo adaptaría a un equipo comercial
