@@ -138,6 +138,34 @@ test('la corrección cambia una salida exclusivamente con aprobación', () => {
   assert.throws(() => operate(store, rafa, 'approveCorrection'));
 });
 
+test('registrar una duda de Lucía deja próxima tarea y conserva el compromiso tras el diagnóstico', () => {
+  const store = createStore(demoCases);
+  assert.throws(() => operate(store, rafa, 'planVerification'), /conversación registrada/);
+  operate(store, rafa, 'contact');
+  const record = operate(store, rafa, 'planVerification');
+  assert.equal(record.stage, 'contacted');
+  assert.match(record.task.label, /retomar con Lucía/);
+  assert.equal(record.task.owner, 'Asesoría');
+  assert.equal(record.task.due, addBusinessDays(store.date, 1));
+  const verification = record.task;
+  assert.throws(() => operate(store, rafa, 'planVerification'));
+  operate(store, rafa, 'diagnose', { checked: inputs, facts });
+  assert.equal(record.task, verification);
+  operate(store, rafa, 'propose', { catalog, termIds: ['CAT-1'] });
+  assert.equal(record.task, verification);
+  operate(store, rafa, 'stop');
+  assert.equal(record.task, null);
+});
+
+test('la nueva portada conserva una sesión local grabada con el orden anterior', () => {
+  const old = createStore(demoCases);
+  operate(old, elena, 'contact');
+  const restored = loadStore(JSON.stringify(old), [rafa, elena, ines]);
+  assert.equal(restored.selected, 'elena');
+  assert.equal(restored.cases.find(record => record.id === 'elena').stage, 'contacted');
+  assert.equal(loadStore(null, [rafa, elena, ines]).selected, 'rafa');
+});
+
 test('guardar un borrador exige confirmar fuentes y conserva la etapa', () => {
   const store = createStore(demoCases);
   assert.throws(() => operate(store, rafa, 'approveDraft', { text: 'Pendiente' }));

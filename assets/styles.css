@@ -140,3 +140,14 @@ details > .stack { margin-top: 10px; }
 }
 
 textarea { width: 100%; min-height: 95px; resize: vertical; border: 1px solid #a6b4d0; border-radius: 8px; color: var(--ink); background: #fff; padding: 8px; font: inherit; }
+
+.intro-link { display: inline-block; margin-top: 8px; font-weight: 650; }
+.detail-body > section.advice { background: var(--blue-tint); border-color: #cad6ff; }
+.advice blockquote { margin: 0 0 10px; font-weight: 650; }
+.advice-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 10px; }
+.advice-facts dt { font-weight: 700; }
+.advice-facts dd { margin: 2px 0 0; }
+.advice .controls { margin-bottom: 8px; }
+@media (max-width: 690px) {
+  .advice-facts { grid-template-columns: 1fr; gap: 8px; }
+}

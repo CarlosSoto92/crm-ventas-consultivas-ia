@@ -44,7 +44,7 @@ function freshCase(item, date) {
     task: task('Realizar el primer intento', addBusinessDays(date, 1), item.owner, 'contact'),
     attempts: [], history: [], noContact: false, diagnosis: [], proposal: null,
     signed: false, paid: false, sent: false, welcomed: false, activated: false,
-    termEnd: null, term: 0, renewals: [], correction: null, reviewedDraft: null, result: null
+    termEnd: null, term: 0, renewals: [], correction: null, reviewedDraft: null, verificationPlanned: false, result: null
   };
 }
 
@@ -58,8 +58,8 @@ export function loadStore(text, items) {
       const parsed = JSON.parse(text);
       if (parsed.version === 1 && /^\d{4}-\d{2}-\d{2}$/.test(parsed.date) &&
         Number.isFinite(number(parsed.date)) && Array.isArray(parsed.cases) &&
-        parsed.cases.length === items.length && items.every((item, index) => {
-          const record = parsed.cases[index];
+        parsed.cases.length === items.length && items.every(item => {
+          const record = parsed.cases.find(value => value?.id === item.id);
           return record?.id === item.id && stageOrder.includes(record.stage) &&
             Array.isArray(record.history) && Array.isArray(record.reached) && Array.isArray(record.renewals);
         }) && items.some(item => item.id === parsed.selected)) return parsed;
@@ -174,7 +174,14 @@ export function applyAction(store, scenario, action, data = {}) {
       guard(keys.every(key => typeof data.facts?.[key]?.value === 'string' && data.facts[key].value.trim() &&
         notes.has(data.facts[key].sourceId)), 'Cada dato confirmado requiere una nota de respaldo.');
       item.diagnosis = keys.map(key => ({ key, ...data.facts[key] }));
-      stage(item, date, 'diagnosed', next('Preparar propuesta con ficha vigente', OWNER.sales, 'contact'));
+      stage(item, date, 'diagnosed', item.verificationPlanned ? item.task : next('Preparar propuesta con ficha vigente', OWNER.sales, 'contact'));
+      break;
+    case 'planVerification':
+      guard(scenario.id === 'rafa' && ['contacted', 'diagnosed'].includes(item.stage) &&
+        !item.noContact && !item.verificationPlanned, 'La verificación requiere una conversación registrada y un contacto vigente.');
+      item.verificationPlanned = true;
+      item.task = next('Verificar la visita a domicilio y retomar con Lucía', OWNER.sales, 'contact');
+      log(item, date, 'Asesoría agendó verificar la visita y responder a Lucía por WhatsApp');
       break;
     case 'propose':
       assertStage('diagnosed');
@@ -183,7 +190,7 @@ export function applyAction(store, scenario, action, data = {}) {
         data.termIds.every(id => data.catalog.terms.some(term => term.id === id)), 'Selecciona una condición respaldada por la ficha.');
       item.proposal = { revision: 1, version: data.catalog.version, date, termIds: data.termIds, pending: data.pending || [] };
       log(item, date, 'Propuesta registrada con ficha ' + item.proposal.version);
-      stage(item, date, 'proposal', next('Confirmar firma y cobro simulados', OWNER.sales, 'contact'));
+      stage(item, date, 'proposal', item.verificationPlanned ? item.task : next('Confirmar firma y cobro simulados', OWNER.sales, 'contact'));
       break;
     case 'sign':
     case 'pay': {
